@@ -1,0 +1,35 @@
+{
+  "portfolioHero": {
+    "title": "My Creative Portfolio",
+    "description": "Explore a curated selection of my video editing and post-production projects, showcasing a diverse range of styles and client needs. Each project tells a unique visual story."
+  },
+  "portfolioProjects": [
+    {
+      "id": "reels-video",
+      "title": "Reels Videos",
+      "category": "Reels Video",
+      "thumbnail": "data/img/reels.jpg",
+      "videoLink": "https://drive.google.com/drive/folders/1m2IxywnRY76PArNNFYExaeq0xh4NE_XW?usp=drive_link",
+      "description": "A high-energy and concise video designed for short-form platforms like Instagram Reels and TikTok. This format is perfect for grabbing attention quickly and delivering a message, promotion, or story in a highly shareable and entertaining way.",
+      "toolsUsed": ["Adobe Premiere Pro", "Adobe After Effects", "AI"]
+    },
+    {
+      "id": "talking-head",
+      "title": "Talking Head Videos",
+      "category": "Talking Head",
+      "thumbnail": "data/img/talking-head.jpg",
+      "videoLink": "https://drive.google.com/drive/folders/17rDZ_1rVzPrWx-m0erhVd4kZu1j27j8U?usp=drive_link",
+      "description": "A captivating video series featuring an expert or a spokesperson directly addressing the audience. This format is designed for personal connection, delivering educational content, tutorials, or marketing messages with a human touch.",
+      "toolsUsed": ["Adobe Premiere Pro", "Adobe After Effects", "AI"]
+    },
+    {
+      "id": "bangla-social-ad",
+      "title": "Bangla Social Ad",
+      "category": "Social Ad",
+      "thumbnail": "data/img/social-ad.jpg",
+      "videoLink": "https://drive.google.com/drive/folders/1eDX8JB2fPr0izu4CQL4licwvmVHwO5Be?usp=drive_link",
+      "description": "'Bangla Social Media Ad' is a powerful and eye-catching ad campaign designed to captivate a Bengali-speaking audience. It is an engaging and dynamic commercial created to promote products or services on popular social media and e-commerce platforms.",
+      "toolsUsed": ["Adobe Premiere Pro", "Adobe After Effects", "AI"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "contactHero": {
+    "title": "Get in Touch",
+    "description": "Have a question, a project idea, or just want to say hello? I'd love to hear from you! Reach out through the form below or directly via my contact details."
+  },
+  "contactDetails": {
+    "email": "hasibur125rahman@gmail.com",
+    "phone": "+880 1923 942 557",
+    "address": "Rupsha Bridge, Lobonchora, Khulna - 9201, Bangladesh",
+    "mapEmbedUrl": "https://www.google.com/maps/"
+  },
+  "contactForm": {
+    "heading": "Send Me a Message",
+    "successMessage": "Thank you for your message! I will get back to you shortly.",
+    "errorMessage": "There was an error sending your message. Please try again later or contact me directly."
+  }
+}

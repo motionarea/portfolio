@@ -1,0 +1,74 @@
+{
+  "aboutHero": {
+    "title": "About Hasibur Rahman",
+    "description": "Welcome to the story behind the visuals. I am Hasibur Rahman, a dedicated video editor and post-production specialist committed to transforming raw ideas into captivating cinematic experiences. My journey in video editing began with a passion for storytelling and a keen eye for detail, evolving into a professional endeavor focused on delivering excellence for every client."
+  },
+  "whoWeAre": {
+    "heading": "Who We Are",
+    "paragraphs": [
+      "At the core of my work is a belief that every video should not just be seen, but felt. I specialize in a wide range of video production services, from intricate corporate explainers and dynamic commercials to heartfelt wedding highlights and engaging social media content. My approach is always collaborative, ensuring your unique vision is at the forefront of every project.",
+      "With years of experience in the industry, I've honed my skills across various editing software and techniques, staying updated with the latest trends to offer cutting-edge solutions. My goal is to provide a seamless and enjoyable experience for clients, resulting in high-quality videos that truly stand out."
+    ],
+    "image": "data/img/about.png"
+  },
+  "ourMissionVision": {
+    "mission": {
+      "heading": "Our Mission",
+      "description": "To empower individuals and businesses to tell their stories effectively through compelling and visually stunning video content, fostering connection and driving engagement."
+    },
+    "vision": {
+      "heading": "Our Vision",
+      "description": "To be the leading partner in video post-production, recognized for creativity, technical mastery, and unwavering commitment to client success."
+    }
+  },
+  "values": [
+    {
+      "title": "Creativity",
+      "description": "Pushing artistic boundaries to deliver unique and memorable visual experiences.",
+      "iconClass": "fas fa-lightbulb"
+    },
+    {
+      "title": "Excellence",
+      "description": "Committing to the highest standards of quality and professionalism in every project.",
+      "iconClass": "fas fa-star"
+    },
+    {
+      "title": "Collaboration",
+      "description": "Working closely with clients to understand their vision and bring it to life.",
+      "iconClass": "fas fa-handshake"
+    },
+    {
+      "title": "Innovation",
+      "description": "Embracing new technologies and techniques to offer cutting-edge solutions.",
+      "iconClass": "fas fa-rocket"
+    },
+    {
+      "title": "Integrity",
+      "description": "Conducting business with honesty, transparency, and respect.",
+      "iconClass": "fas fa-shield-alt"
+    }
+  ],
+  "teamMembers": [
+    {
+      "name": "Hasibur Rahman",
+      "title": "Lead Video Editor & Founder",
+      "image": "https://placehold.co/300x300/60a5fa/ffffff?text=Rafsan+Mahmud",
+      "bio": "With a decade of experience, Hasibur leads the creative direction of every project, ensuring a unique and impactful visual story for clients. His expertise spans various genres, from corporate to cinematic, guaranteeing that each video is not just a product but a work of art."
+    },
+    {
+      "name": "Shawon Khan",
+      "title": "Assistant Senior Editor",
+      "image": "https://placehold.co/300x300/87CEFA/ffffff?text=Aisha+Khan",
+      "bio": "As an Assistant Senior Video Editor, I specialize in transforming raw footage into polished, engaging stories. My expertise lies in seamless editing, sophisticated color grading, and dynamic sound design, all of which contribute to a professional and impactful final product."
+    },
+    {
+      "name": "Kaiyum Khalifa",
+      "title": "Junior Video Editor",
+      "image": "https://placehold.co/300x300/B0C4DE/ffffff?text=Omar+Faruk",
+      "bio": "Kaiyum is a junior video editor with a keen eye for detail and a passion for storytelling. He assists in all aspects of post-production, from organizing raw footage and creating initial cuts to adding graphics and refining the final edit. He is dedicated to helping bring visions to life and ensuring every project is polished and ready to captivate audiences."
+    }
+  ]
+}
+
+
+

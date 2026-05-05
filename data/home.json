@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "Hasibur Rahman - Professional Video Editor",
+    "description": "Explore the portfolio of Hasibur Rahman, a professional video editor specializing in creating captivating visual stories for various platforms. Offering services in video editing, motion graphics, color grading, and sound design."
+  },
+  "siteName": "MD Hasibur Rahman",
+  "firstHero": {
+    "greeting": "Hi, I'm",
+    "hostName": "HASIBUR RAHMAN.",
+    "profileImage": "data/img/profile.png"
+  },
+  "hero": {
+    "greeting": "Hi, This Is",
+    "name": "MD Hasibur Rahman",
+    "hostName": "HASIBUR RAHMAN",
+    "tagline": "A Professional Video Editor",
+    "animatedTaglines": [
+      "A Professional Video Editor",
+      "Crafting Engaging Visual Stories",
+      "Bringing Your Ideas to Life",
+      "Specializing in Post-Production",
+      "Your Partner in Creative Video"
+    ],
+    "description": "Welcome to my portfolio! I specialize in creating compelling video content that captivates audiences and delivers your message effectively. From concept to final cut, I ensure every project is polished and professional.",
+    "image": "data/img/profile.png"
+  },
+  "services": [
+    {
+      "title": "Video Editing",
+      "description": "Professional video editing services for various needs, from corporate videos to social media content.",
+      "iconClass": "fas fa-cut"
+    },
+    {
+      "title": "Motion Graphics",
+      "description": "Dynamic motion graphics and animated text to enhance your video's visual appeal.",
+      "iconClass": "fas fa-film"
+    },
+    {
+      "title": "Color Grading",
+      "description": "Expert color correction and grading to achieve the perfect look and feel for your footage.",
+      "iconClass": "fas fa-palette"
+    },
+    {
+      "title": "Sound Design",
+      "description": "High-quality sound design, mixing, and mastering for immersive audio experiences.",
+      "iconClass": "fas fa-volume-up"
+    },
+    {
+        "title": "Creative Storytelling",
+        "description": "Transforming raw footage into a compelling and engaging narrative that captivates your audience.",
+        "iconClass": "fas fa-book"
+    },
+    {
+      "title": "Corporate Videos",
+      "description": "Creating professional corporate videos, presentations, and internal communications.",
+      "iconClass": "fas fa-briefcase"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Corporate Explainer Video",
+      "description": "A concise and engaging explainer video for a tech startup.",
+      "thumbnail": "https://placehold.co/400x250/60a5fa/ffffff?text=Project+1",
+      "videoLink": "#"
+    },
+    {
+      "title": "Wedding Highlight Reel",
+      "description": "Capturing the most beautiful moments of a special day.",
+      "thumbnail": "https://placehold.co/400x250/60a5fa/ffffff?text=Project+2",
+      "videoLink": "#"
+    },
+    {
+      "title": "Product Showcase Ad",
+      "description": "A dynamic advertisement showcasing a new product's features.",
+      "thumbnail": "https://placehold.co/400x250/60a5fa/ffffff?text=Project+3",
+      "videoLink": "#"
+    }
+  ],
+  "whyChooseMe": [
+    {
+      "title": "Creative Storytelling",
+      "description": "I transform raw footage into compelling narratives that resonate with your audience.",
+      "iconClass": "fas fa-lightbulb"
+    },
+    {
+      "title": "Attention to Detail",
+      "description": "Every frame is meticulously crafted for perfection, ensuring a polished final product.",
+      "iconClass": "fas fa-eye"
+    },
+    {
+      "title": "Timely Delivery",
+      "description": "I am committed to delivering high-quality work on time, every time.",
+      "iconClass": "fas fa-clock"
+    },
+    {
+      "title": "Client-Centric Approach",
+      "description": "Your vision is my priority. I collaborate closely to bring your ideas to life.",
+      "iconClass": "fas fa-handshake"
+    },
+    {
+      "title": "Technical Expertise",
+      "description": "Proficient in industry-standard software and the latest editing techniques.",
+      "iconClass": "fas fa-laptop-code"
+    },
+    {
+      "title": "Competitive Pricing",
+      "description": "High-quality services at competitive rates, offering great value for your investment.",
+      "iconClass": "fas fa-dollar-sign"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Adobe Premiere Pro",
+      "iconUrl": "data/icons/Adobe_Premiere_Pro.svg",
+      "level": "97"
+    },
+    {
+      "name": "Adobe After Effects",
+      "iconUrl": "data/icons/Adobe_After_Effects.svg",
+      "level": "90"
+    },
+    {
+      "name": "Adobe Photoshop",
+      "iconUrl": "data/icons/Adobe_Photoshop.svg",
+      "level": "95"
+    }
+  ],
+  "achievements": [
+    {
+      "target": 150,
+      "suffix": "+",
+      "label": "Projects Completed"
+    },
+    {
+      "target": 98,
+      "suffix": "%",
+      "label": "Client Satisfaction"
+    },
+    {
+      "target": 50,
+      "suffix": "+",
+      "label": "Happy Clients"
+    },
+    {
+      "target": 5,
+      "suffix": "M+",
+      "label": "Views Generated"
+    }
+  ],
+  "contact": {
+    "email": "hasibur125rahman@gmail.com",
+    "phone": "+880 1923 942 557"
+  },
+  "socialLinks": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/rafsan.mahmud.04",
+      "iconClass": "fab fa-facebook-f"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/rafsanmahmud",
+      "iconClass": "fab fa-instagram"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/rafsanmahmud",
+      "iconClass": "fab fa-linkedin-in"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/rafsanmahmud",
+      "iconClass": "fab fa-youtube"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:hasibur125rahman@gmail.com",
+      "iconClass": "fas fa-envelope"
+    }
+  ],
+  "description": "I am a passionate video editor dedicated to transforming raw footage into captivating visual stories. With a keen eye for detail and a commitment to excellence, I help clients achieve their creative goals."
+}
+
+

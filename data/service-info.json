@@ -1,0 +1,116 @@
+{
+  "serviceHero": {
+    "title": "My Professional Services",
+    "description": "I offer a comprehensive suite of video editing and post-production services designed to bring your creative vision to life with precision and flair. From concept to final delivery, I ensure every project meets the highest standards."
+  },
+  "serviceOfferings": [
+    {
+      "title": "Advanced Video Editing",
+      "iconClass": "fas fa-film",
+      "shortDescription": "Transforming raw footage into polished, engaging video content for various platforms.",
+      "detailedFeatures": [
+        "Multi-camera editing and synchronization",
+        "Seamless transitions and effects",
+        "Pacing and storytelling optimization",
+        "Rough cut to final delivery",
+        "Version control and client feedback integration"
+      ],
+      "exampleWorkLink": "portfolio.html#corporate-explainer"
+    },
+    {
+      "title": "Dynamic Motion Graphics",
+      "iconClass": "fas fa-magic",
+      "shortDescription": "Adding captivating animated text, lower thirds, and visual elements to enhance your message.",
+      "detailedFeatures": [
+        "Custom animated logos and intros/outros",
+        "Infographics and data visualization",
+        "Kinetic typography",
+        "2D and basic 3D animations",
+        "Brand guideline adherence"
+      ],
+      "exampleWorkLink": "portfolio.html#product-showcase"
+    },
+    {
+      "title": "Professional Color Grading",
+      "iconClass": "fas fa-palette",
+      "shortDescription": "Achieving cinematic looks and consistent branding through expert color correction and grading.",
+      "detailedFeatures": [
+        "Exposure and white balance correction",
+        "Creative color grading to set mood and tone",
+        "Skin tone enhancement and correction",
+        "Consistency across multiple clips and cameras",
+        "HDR and SDR delivery options"
+      ],
+      "exampleWorkLink": "portfolio.html#wedding-highlight"
+    },
+    {
+      "title": "Immersive Sound Design & Mixing",
+      "iconClass": "fas fa-volume-up",
+      "shortDescription": "Crafting rich audio experiences with professional sound design, mixing, and mastering.",
+      "detailedFeatures": [
+        "Dialogue clean-up and noise reduction",
+        "Background music selection and licensing guidance",
+        "Custom sound effects integration",
+        "Mastering for broadcast and web platforms",
+        "Voice-over recording and editing"
+      ],
+      "exampleWorkLink": "portfolio.html#music-video"
+    },
+    {
+        "title": "Creative Storytelling",
+        "iconClass": "fas fa-book",
+        "shortDescription": "Crafting compelling narratives from raw footage that captivate audiences and create emotional connections.",
+        "detailedFeatures": [
+            "Developing a clear narrative arc",
+            "Pacing and rhythm editing for impact",
+            "Character development through cuts and sequences",
+            "Integrating music and sound design to build mood",
+            "Structuring footage for maximum audience engagement"
+        ],
+        "exampleWorkLink": "portfolio.html#storytelling-reel"
+    },
+    {
+      "title": "Content Strategy & Consulting",
+      "iconClass": "fas fa-lightbulb",
+      "shortDescription": "Offering guidance on video content strategy to maximize impact and reach your audience.",
+      "detailedFeatures": [
+        "Audience analysis and content ideation workshops",
+        "Platform-specific optimization advice (YouTube, TikTok, Instagram)",
+        "Storyboarding and script review for maximum engagement",
+        "Post-launch performance insights and analytics",
+        "Monetization strategies for video content"
+      ],
+      "exampleWorkLink": "contact.html"
+    }
+  ],
+  "ourProcess": [
+    {
+      "step": "1. Initial Consultation",
+      "description": "We start with a comprehensive discussion to understand your project vision, objectives, and target audience. This foundational step ensures alignment and clarity."
+    },
+    {
+      "step": "2. Concept & Planning",
+      "description": "Based on our consultation, I develop a detailed concept, including script outlines, storyboards, and a clear action plan to bring your ideas to life."
+    },
+    {
+      "step": "3. Asset Collection & Organization",
+      "description": "You provide all necessary footage, audio, and graphic assets. I then meticulously organize and prepare them for the editing phase."
+    },
+    {
+      "step": "4. Editing & First Draft",
+      "description": "The magic begins! I meticulously edit your content, incorporating initial cuts, basic motion graphics, and preliminary sound design to create the first draft for your review."
+    },
+    {
+      "step": "5. Client Review & Revisions",
+      "description": "Your feedback is crucial. You'll receive the first draft, and we'll collaborate through rounds of revisions to ensure the video perfectly aligns with your expectations."
+    },
+    {
+      "step": "6. Refinement & Polish",
+      "description": "Once the core edit is approved, I focus on the finer details: professional color grading, advanced sound mixing, and any necessary visual effects to elevate the quality."
+    },
+    {
+      "step": "7. Final Delivery",
+      "description": "The completed, high-quality video is delivered in your preferred formats (e.g., 4K, 1080p, web-optimized), ready for immediate publishing across all your chosen platforms."
+    }
+  ]
+}
