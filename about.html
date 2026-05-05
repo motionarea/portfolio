@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title"></title> <!-- Title will be set by JS -->
+    <meta name="description" id="meta-description" content=""> <!-- Description will be set by JS -->
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Dark charcoal background */
+            color: #cbd5e0; /* Light gray text */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            overflow-x: hidden; /* Prevent horizontal scroll due to background animation */
+            position: relative; /* Needed for absolute positioning of background elements */
+        }
+
+        /* Star Canvas for interactive sparks */
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99; /* Changed to a higher z-index to be on top */
+            pointer-events: none; /* Allow clicks to pass through to elements below */
+        }
+
+        /* Background Bubbles/Particles Animation */
+        .background-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1; /* Send to back */
+        }
+
+        .background-bubbles li {
+            position: absolute;
+            display: flex; /* Use flexbox to center content */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            list-style: none;
+            background: rgba(52, 152, 219, 0.1); /* Subtle background for the bubble */
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%; /* Make them circular */
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3); /* Subtle glow */
+        }
+
+        .background-bubbles li i {
+            font-size: 1.5em; /* Adjust icon size relative to bubble size */
+            color: #60a5fa; /* Blue color for Font Awesome icons */
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5); /* Subtle icon glow */
+        }
+
+        .background-bubbles li img {
+            width: 70%; /* Make image fill most of the bubble */
+            height: 70%;
+            object-fit: contain; /* Ensure image fits without cropping */
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3)); /* Subtle shadow for images */
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+                border-radius: 0; /* Starts as square */
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%; /* Ends as circle */
+            }
+        }
+
+        /* Custom styles for mobile menu icon */
+        .hamburger-menu span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #cbd5e0; /* Light gray for visibility */
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger-menu.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger-menu.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Keyframe for main section fade-in and slide-up */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframe for header slide-in from top */
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframe for social bar slide-in from right */
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Apply header animation on page load */
+        header {
+            animation: slideInFromTop 0.8s ease-out forwards;
+            opacity: 0; /* Hidden initially */
+            animation-delay: 0.2s;
+        }
+
+        /* Apply social bar animation on page load (desktop only) */
+        .fixed.right-0.top-1\/2 {
+            animation: slideInFromRight 0.8s ease-out forwards;
+            opacity: 0; /* Hidden initially */
+            animation-delay: 0.6s;
+        }
+
+        /* Initial state for sections that will animate on scroll */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Class added by JavaScript to trigger the main section animation */
+        .section-reveal {
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+        }
+
+        /* Initial state for individual cards within sections */
+        .card-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Class added by JavaScript to trigger individual card animation */
+        .card-reveal {
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        /* Glassmorphism effect for sections */
+        .glassmorphism {
+            background-color: rgba(45, 55, 72, 0.7); /* Tailwind gray-800 with transparency */
+            backdrop-filter: blur(8px); /* Blur effect */
+            -webkit-backdrop-filter: blur(8px); /* Safari support */
+            border: 1px solid rgba(74, 85, 104, 0.3); /* Subtle border */
+        }
+
+        /* Glassmorphism effect for cards within sections */
+        .glassmorphism-card {
+            background-color: rgba(74, 85, 104, 0.7); /* Tailwind gray-700 with transparency */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(113, 128, 150, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Add transition for hover effects */
+        }
+
+        .text-glow-blue {
+            text-shadow: 0 0 8px rgba(96, 165, 250, 0.7), 0 0 15px rgba(96, 165, 250, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Star Canvas for interactive sparks -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Background Bubbles/Lights -->
+    <ul class="background-bubbles" id="background-bubbles-list">
+        <!-- Bubbles will be dynamically generated here by JS -->
+    </ul>
+
+    <!-- Header Section -->
+    <header class="glassmorphism shadow-lg py-1 px-2 md:px-4 fixed w-full top-0 z-50 rounded-b-lg">
+        <div class="container mx-auto flex justify-between items-center container">
+            <!-- Logo/Site Title -->
+            <a href="index.html" class="text-2xl font-bold text-blue-400 rounded-md p-2 hover:bg-gray-800/50 transition duration-300" id="header-site-name"></a>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="hamburger-menu p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Navigation Links - Desktop -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Home</a>
+                <a href="service.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Service</a>
+                <a href="portfolio.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Portfolio</a>
+                <a href="about.html" class="text-blue-400 font-medium py-2 px-3 rounded-md bg-gray-800/50 hover:bg-gray-800/70 transition duration-300">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Contact</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <nav id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full glassmorphism shadow-lg py-4 rounded-b-lg">
+            <div class="flex flex-col items-center space-y-4">
+                <a href="index.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Home</a>
+                <a href="service.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Service</a>
+                <a href="portfolio.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Portfolio</a>
+                <a href="about.html" class="text-blue-400 font-medium py-2 px-3 rounded-md bg-gray-800/50 w-full text-center transition duration-300">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="text-center px-4 mt-[9vh]">
+        <!-- About Hero Section -->
+        <section id="about-hero-section" class="flex items-center justify-center min-h-[40vh] md:min-h-[50vh] section-hidden py-16">
+            <div class="container container mx-auto py-8 md:py-10 glassmorphism rounded-xl shadow-lg p-8 md:p-12">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-blue-300 leading-tight mb-6 text-glow-blue" id="about-hero-title">
+                    <!-- Title will be dynamically loaded -->
+                </h1>
+                <p class="text-gray-300 text-lg md:text-xl mb-8 leading-relaxed max-w-3xl mx-auto" id="about-hero-description">
+                    <!-- Description will be dynamically loaded -->
+                </p>
+            </div>
+        </section>
+
+        <!-- Who We Are Section -->
+        <section id="who-we-are-section" class="container container mx-auto py-16 px-4 md:px-8 mt-5 glassmorphism rounded-xl shadow-lg section-hidden">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12" id="who-we-are-heading"></h2>
+            <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                <div class="md:w-1/2 mb-8 md:mb-0 text-left">
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4" id="who-we-are-paragraph-1"></p>
+                    <p class="text-gray-300 text-lg leading-relaxed" id="who-we-are-paragraph-2"></p>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="" alt="Who We Are" class="rounded-lg shadow-lg w-full max-w-md" id="who-we-are-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission & Vision Section -->
+        <section id="mission-vision-section" class="container container mx-auto py-16 px-4 md:px-8 mt-12 glassmorphism rounded-xl shadow-lg section-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glassmorphism-card p-8 rounded-lg shadow-md text-left card-hidden">
+                    <h3 class="text-3xl font-bold text-blue-300 mb-4" id="mission-heading"></h3>
+                    <p class="text-gray-300 text-lg leading-relaxed" id="mission-description"></p>
+                </div>
+                <div class="glassmorphism-card p-8 rounded-lg shadow-md text-left card-hidden">
+                    <h3 class="text-3xl font-bold text-blue-300 mb-4" id="vision-heading"></h3>
+                    <p class="text-gray-300 text-lg leading-relaxed" id="vision-description"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Core Values Section -->
+        <section id="values-section" class="container container mx-auto py-16 px-4 md:px-8 mt-12 glassmorphism rounded-xl shadow-lg section-hidden">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">Our Core Values</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="values-container">
+                <!-- Value cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Meet the Team Section -->
+        <section id="team-section" class="container container mx-auto py-16 px-4 md:px-8 mt-12 glassmorphism rounded-xl shadow-lg section-hidden">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">Meet the Team</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="team-container">
+                <!-- Team member cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="cta-section" class="container mx-auto py-16 px-4 md:px-8 mt-12 mb-12 glassmorphism rounded-xl shadow-lg section-hidden container text-center">
+            <h2 class="text-4xl font-bold mb-6 text-gray-100">Ready to Collaborate?</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+                I'm passionate about bringing stories to life through video. Let's connect and discuss your next project.
+            </p>
+            <a href="contact.html" class="inline-block bg-blue-500 text-white font-semibold py-4 px-10 rounded-full text-xl shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105">Contact Us Today</a>
+        </section>
+    </main>
+
+    <!-- Fixed Social Bar -->
+    <div class="fixed right-0 top-1/2 transform -translate-y-1/2 glassmorphism shadow-lg rounded-l-lg p-3 space-y-4 hidden md:block z-40" id="social-bar">
+        <!-- Social links will be dynamically loaded here -->
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="glassmorphism shadow-lg text-white py-12 px-6 md:px-12 rounded-t-lg">
+        <div class="container grid grid-cols-1 md:grid-cols-3 gap-8 container mx-auto">
+            <!-- About Section -->
+            <div class="mb-6 md:mb-0">
+                <h3 class="text-2xl font-bold mb-4 text-blue-400" id="footer-site-name"></h3>
+                <p class="text-gray-400 leading-relaxed" id="footer-description"></p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="mb-6 md:mb-0">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Home</a></li>
+                    <li><a href="service.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Service</a></li>
+                    <li><a href="portfolio.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Portfolio</a></li>
+                    <li><a href="about.html" class="text-blue-300 hover:text-blue-300 transition duration-300">About</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect With Me (Enhanced for clients) -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Ready to Collaborate?</h3>
+                <p class="text-gray-400 mb-4">I'm always excited to discuss new projects and bring creative visions to life.</p>
+                <div class="flex flex-col space-y-3 mb-6" id="footer-contact-info">
+                    <!-- Contact info will be dynamically loaded here -->
+                </div>
+                <h3 class="text-xl font-semibold mb-3 text-gray-200">Follow Me</h3>
+                <div class="flex space-x-4" id="footer-social-links">
+                    <!-- Social links will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2025 <span id="footer-copyright-name"></span>. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle, Section Animations, Star Particles, and Data Loading -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Function to fetch JSON data
+            async function fetchJsonData(url) {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error(`Could not fetch data from ${url}:`, error);
+                    return null;
+                }
+            }
+
+            // Load site-wide information (for header, footer, background bubbles)
+            const siteInfo = await fetchJsonData('data/home.json');
+            // Load about-specific information
+            const aboutInfo = await fetchJsonData('data/about-info.json');
+
+            if (siteInfo && aboutInfo) {
+                // Populate Meta and Header
+                document.getElementById('site-title').textContent = siteInfo.meta.title + " - About";
+                document.getElementById('meta-description').setAttribute('content', siteInfo.meta.description);
+                document.getElementById('header-site-name').textContent = siteInfo.siteName;
+
+                // Populate About Hero Section
+                document.getElementById('about-hero-title').textContent = aboutInfo.aboutHero.title;
+                document.getElementById('about-hero-description').textContent = aboutInfo.aboutHero.description;
+
+                // Populate Who We Are Section
+                document.getElementById('who-we-are-heading').textContent = aboutInfo.whoWeAre.heading;
+                document.getElementById('who-we-are-paragraph-1').textContent = aboutInfo.whoWeAre.paragraphs[0];
+                document.getElementById('who-we-are-paragraph-2').textContent = aboutInfo.whoWeAre.paragraphs[1];
+                document.getElementById('who-we-are-image').src = aboutInfo.whoWeAre.image;
+
+                // Populate Mission & Vision Section
+                document.getElementById('mission-heading').textContent = aboutInfo.ourMissionVision.mission.heading;
+                document.getElementById('mission-description').textContent = aboutInfo.ourMissionVision.mission.description;
+                document.getElementById('vision-heading').textContent = aboutInfo.ourMissionVision.vision.heading;
+                document.getElementById('vision-description').textContent = aboutInfo.ourMissionVision.vision.description;
+
+                // Populate Our Core Values Section
+                const valuesContainer = document.getElementById('values-container');
+                if (valuesContainer) {
+                    valuesContainer.innerHTML = ''; // Clear existing content
+                    aboutInfo.values.forEach((value, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card p-6 rounded-lg shadow-md flex flex-col items-center text-center card-hidden hover:scale-105 hover:shadow-xl`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <i class="${value.iconClass} text-6xl text-blue-400 mb-4"></i>
+                            <h3 class="text-xl font-semibold text-gray-100 mb-2">${value.title}</h3>
+                            <p class="text-gray-300 text-sm">${value.description}</p>
+                        `;
+                        valuesContainer.appendChild(card);
+                    });
+                }
+
+                // Populate Meet the Team Section
+                const teamContainer = document.getElementById('team-container');
+                if (teamContainer) {
+                    teamContainer.innerHTML = ''; // Clear existing content
+                    aboutInfo.teamMembers.forEach((member, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card p-6 rounded-lg shadow-md flex flex-col items-center text-center card-hidden hover:scale-105 hover:shadow-xl`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <h3 class="text-xl font-semibold text-gray-100 mb-1">${member.name}</h3>
+                            <p class="text-blue-300 text-sm font-medium mb-3">${member.title}</p>
+                            <p class="text-gray-300 text-sm">${member.bio}</p>
+                        `;
+                        teamContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Social Links (fixed bar)
+                const socialBar = document.getElementById('social-bar');
+                if (socialBar) {
+                    socialBar.innerHTML = ''; // Clear existing content
+                    siteInfo.socialLinks.forEach(link => {
+                        const anchor = document.createElement('a');
+                        anchor.href = link.url;
+                        anchor.className = 'block text-gray-300 hover:text-blue-500 text-2xl transition duration-300';
+                        anchor.setAttribute('aria-label', link.name);
+                        anchor.innerHTML = `<i class="${link.iconClass}"></i>`;
+                        socialBar.appendChild(anchor);
+                    });
+                }
+
+
+                // Populate Footer Info
+                const footerSiteName = document.getElementById('footer-site-name');
+                if (footerSiteName) footerSiteName.textContent = siteInfo.siteName;
+                const footerDescription = document.getElementById('footer-description');
+                if (footerDescription) footerDescription.textContent = siteInfo.description;
+                const footerCopyrightName = document.getElementById('footer-copyright-name');
+                if (footerCopyrightName) footerCopyrightName.textContent = siteInfo.siteName;
+
+                const footerContactInfo = document.getElementById('footer-contact-info');
+                if (footerContactInfo) {
+                    footerContactInfo.innerHTML = `
+                        <a href="mailto:${siteInfo.contact.email}" class="flex items-center text-blue-400 hover:text-blue-200 transition duration-300">
+                            <i class="fas fa-envelope mr-3 text-xl"></i> ${siteInfo.contact.email}
+                        </a>
+                        <a href="tel:${siteInfo.contact.phone}" class="flex items-center text-blue-400 hover:text-blue-200 transition duration-300">
+                            <i class="fas fa-phone-alt mr-3 text-xl"></i> ${siteInfo.contact.phone}
+                        </a>
+                    `;
+                }
+
+                const footerSocialLinks = document.getElementById('footer-social-links');
+                if (footerSocialLinks) {
+                    footerSocialLinks.innerHTML = ''; // Clear existing content
+                    siteInfo.socialLinks.filter(link => link.name !== "Email").forEach(link => { // Exclude email as it's already in contact info
+                        const anchor = document.createElement('a');
+                        anchor.href = link.url;
+                        anchor.className = 'text-gray-300 hover:text-blue-500 transition duration-300 text-2xl';
+                        anchor.setAttribute('aria-label', link.name);
+                        anchor.innerHTML = `<i class="${link.iconClass}"></i>`;
+                        footerSocialLinks.appendChild(anchor);
+                    });
+                }
+
+                // Function to create background bubbles with icons
+                const createBackgroundBubbles = () => {
+                    const bubblesContainer = document.getElementById('background-bubbles-list');
+                    if (!bubblesContainer) return;
+
+                    bubblesContainer.innerHTML = ''; // Clear existing bubbles
+
+                    const allIcons = [];
+                    // Add social icons
+                    siteInfo.socialLinks.forEach(link => {
+                        allIcons.push({ type: 'fa', class: link.iconClass });
+                    });
+                    // Add skill icons (using image URLs)
+                    siteInfo.skills.forEach(skill => {
+                        allIcons.push({ type: 'img', url: skill.iconUrl });
+                    });
+
+                    const maxBubbles = 20; // Number of bubbles to generate
+
+                    for (let i = 0; i < maxBubbles; i++) {
+                        const bubble = document.createElement('li');
+                        const randomIcon = allIcons[Math.floor(Math.random() * allIcons.length)];
+
+                        if (randomIcon) {
+                            if (randomIcon.type === 'fa') {
+                                const iconElement = document.createElement('i');
+                                iconElement.className = randomIcon.class;
+                                bubble.appendChild(iconElement);
+                            } else if (randomIcon.type === 'img') {
+                                const imgElement = document.createElement('img');
+                                imgElement.src = randomIcon.url;
+                                imgElement.alt = "Skill Icon"; // Generic alt text
+                                bubble.appendChild(imgElement);
+                            }
+                        }
+
+                        // Randomize size, position, and animation properties
+                        const size = Math.random() * 60 + 20; // size between 20px and 80px
+                        bubble.style.width = `${size}px`;
+                        bubble.style.height = `${size}px`;
+                        bubble.style.left = `${Math.random() * 100}%`;
+                        bubble.style.animationDelay = `${Math.random() * 15}s`;
+                        bubble.style.animationDuration = `${Math.random() * 20 + 10}s`; // duration between 10s and 30s
+
+                        bubblesContainer.appendChild(bubble);
+                    }
+                };
+
+                // Call the function to create bubbles after siteInfo is loaded
+                createBackgroundBubbles();
+
+            } else {
+                console.error("Failed to load site information or about information. Check 'data/site-info.json' and 'data/about-info.json' exist and are valid.");
+            }
+
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.classList.toggle('open'); // Toggle class for hamburger animation
+                });
+
+                // Close mobile menu when a link is clicked
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.classList.remove('open');
+                    });
+                });
+            }
+
+
+            // Intersection Observer for general section animations and nested card animations
+            const sections = document.querySelectorAll('#about-hero-section, #who-we-are-section, #mission-vision-section, #values-section, #team-section, #cta-section');
+
+            const sectionObserverOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the section is visible
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate the main section container
+                        entry.target.classList.remove('section-hidden');
+                        entry.target.classList.add('section-reveal');
+
+                        // Animate individual cards within the section with staggered delays
+                        const cards = entry.target.querySelectorAll('.card-hidden');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.remove('card-hidden');
+                                card.classList.add('card-reveal');
+                            }, 100 * index); // Staggered delay for cards
+                        });
+                        observer.unobserve(entry.target); // Stop observing once section and its immediate children are animated
+                    }
+                });
+            }, sectionObserverOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+
+            // Star Particle Animation Logic
+            const starCanvas = document.getElementById('star-canvas');
+            const starCtx = starCanvas.getContext('2d');
+            const stars = [];
+            const maxStars = 100; // Limit the number of stars for performance
+
+            // Predefined color palette for stars
+            const starColors = [
+                '#ADD8E6', // Light Blue
+                '#87CEFA', // Light Sky Blue
+                '#B0C4DE', // Light Steel Blue
+                '#E0BBE4', // Lavender (light purple)
+                '#957DAD', // Medium Purple
+                '#FFD700', // Gold
+                '#FFFACD', // Lemon Chiffon (very light yellow)
+                '#FFB6C1'  // Light Pink
+            ];
+
+            // Function to get a random color from the palette
+            const getRandomStarColor = () => {
+                const randomIndex = Math.floor(Math.random() * starColors.length);
+                return starColors[randomIndex];
+            };
+
+            // Function to resize canvas
+            const resizeCanvas = () => {
+                starCanvas.width = window.innerWidth;
+                starCanvas.height = window.innerHeight;
+            };
+
+            // Star object constructor
+            function Star(x, y, type = 'mouse') {
+                this.x = x;
+                this.y = y;
+                this.radius = Math.random() * (type === 'click' ? 2 : 1) + 1; // Larger stars on click
+                this.opacity = 1;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * (type === 'click' ? 4 : 2), // Faster movement on click
+                    y: (Math.random() - 0.5) * (type === 'click' ? 4 : 2)
+                };
+                this.life = type === 'click' ? 60 : 30; // Longer life on click
+                this.decay = this.opacity / this.life;
+                this.color = getRandomStarColor(); // Assign a random color
+            }
+
+            // Draw a single star
+            Star.prototype.draw = function() {
+                starCtx.beginPath();
+                starCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                starCtx.fillStyle = `rgba(${parseInt(this.color.slice(1, 3), 16)}, ${parseInt(this.color.slice(3, 5), 16)}, ${parseInt(this.color.slice(5, 7), 16)}, ${this.opacity})`;
+                starCtx.fill();
+            };
+
+            // Update a single star's properties
+            Star.prototype.update = function() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.opacity -= this.decay;
+                this.life--;
+            };
+
+            // Animation loop for stars
+            const animateStars = () => {
+                requestAnimationFrame(animateStars);
+                starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height); // Clear canvas
+
+                for (let i = 0; i < stars.length; i++) {
+                    const star = stars[i];
+                    star.update();
+                    star.draw();
+
+                    // Remove stars that have faded out or exceeded their life
+                    if (star.opacity <= 0 || star.life <= 0) {
+                        stars.splice(i, 1);
+                        i--; // Adjust index after removal
+                    }
+                }
+            };
+
+            // Add stars on mouse move
+            window.addEventListener('mousemove', (event) => {
+                if (stars.length < maxStars) {
+                    stars.push(new Star(event.clientX, event.clientY, 'mouse'));
+                }
+            });
+
+            // Add more stars on mouse click
+            window.addEventListener('click', (event) => {
+                for (let i = 0; i < 5; i++) { // Generate 5 stars on click
+                    if (stars.length < maxStars) {
+                        stars.push(new Star(event.clientX, event.clientY, 'click'));
+                    } else {
+                        break; // Stop if max stars reached
+                    }
+                }
+            });
+
+            // Initialize canvas size and start animation
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            animateStars();
+        });
+    </script>
+</body>
+</html>

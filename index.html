@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title"></title>
+    <meta name="description" id="meta-description" content="">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Dark charcoal background */
+            color: #cbd5e0; /* Light gray text */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Star Canvas for interactive sparks */
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        /* Background Bubbles/Particles Animation */
+        .background-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .background-bubbles li {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            background: rgba(52, 152, 219, 0.1);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .background-bubbles li i {
+            font-size: 1.5em;
+            color: #60a5fa;
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+        }
+
+        .background-bubbles li img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+        }
+
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        /* Custom styles for mobile menu icon */
+        .hamburger-menu span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #cbd5e0;
+            transition: all 0.3s ease-in-out;
+        }
+        .hamburger-menu.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger-menu.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* Keyframe for main section fade-in and slide-up */
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframe for header slide-in from top */
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframe for social bar slide-in from right */
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Apply header animation on page load */
+        header {
+            animation: slideInFromTop 0.8s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.2s;
+        }
+
+        /* Apply social bar animation on page load (desktop only) */
+        .fixed.right-0.top-1\/2 {
+            animation: slideInFromRight 0.8s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.6s;
+        }
+
+        /* Initial state for sections that will animate on scroll */
+        .section-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Class added by JavaScript to trigger the main section animation */
+        .section-reveal {
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+        }
+
+        /* Initial state for individual cards within sections */
+        .card-hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Class added by JavaScript to trigger individual card animation */
+        .card-reveal {
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        /* Keyframe for subtle typing effect */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3498db; }
+        }
+
+        .typing-animation {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid #3498db;
+            font-family: monospace;
+            display: inline-block;
+            vertical-align: bottom;
+            animation: typing 3s steps(40, end), blink-caret .75s step-end infinite;
+            line-height: 1.5em; /* Ensure cursor is aligned with text */
+        }
+
+        /* Mobile-specific adjustments for typing animation text to allow wrapping */
+        @media (max-width: 767px) {
+            .typing-animation {
+                white-space: normal;
+                word-break: break-word;
+                animation: none;
+            }
+            .typing-animation::after {
+                display: none;
+            }
+        }
+
+        /* Animation for hero image */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up-image {
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        .animate-fade-in-right-image {
+            animation: fadeInRight 1s ease-out forwards;
+            animation-delay: 0.6s;
+            opacity: 0;
+        }
+
+        /* New animation for hero text content */
+        .hero-text-animated {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+            animation-delay: 0.4s;
+        }
+
+        /* Text glow for hero name */
+        .text-glow-blue {
+            text-shadow: 0 0 8px rgba(96, 165, 250, 0.7), 0 0 15px rgba(96, 165, 250, 0.4);
+        }
+
+        /* Glassmorphism effect for sections */
+        .glassmorphism {
+            background-color: rgba(45, 55, 72, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(74, 85, 104, 0.3);
+        }
+
+        /* Glassmorphism effect for cards within sections */
+        .glassmorphism-card {
+            background-color: rgba(74, 85, 104, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(113, 128, 150, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Special glassmorphism for blue achievement section */
+        .glassmorphism-blue {
+            background-color: rgba(30, 60, 100, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .glassmorphism-blue-card {
+            background-color: rgba(49, 90, 150, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Custom styles for the new MD Hasibur Rahman Section */
+       .motion-area-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+            /* Apply the animation */
+            animation: slideFromRight 1.5s ease-out forwards;
+        }
+
+        @keyframes slideFromRight {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 16px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, rgb(70, 135, 255), rgb(0, 87, 187));
+            border-radius: 9999px;
+            transition: width 1s ease-in-out;
+            box-shadow: 0 0 5px rgba(78, 74, 255, 0.5);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 40px 20px rgba(59, 130, 246, 0.7)
+        }
+
+        /* New keyframe for skill bar animation */
+        @keyframes fillProgressBar {
+            from { width: 0; }
+            to { width: var(--progress-width); }
+        }
+
+        .skill-bar-reveal .progress-bar {
+            animation: fillProgressBar 1.5s ease-in-out forwards;
+        }
+
+        /* For the typing animation in the new section */
+        #motion-area-greeting {
+            color: white; /* Make the text white */
+        }
+        #motion-area-greeting span {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: .15em solid #3498db;
+            animation: typing 1s steps(20, end), blink-caret .75s step-end infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Star Canvas for interactive sparks -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Background Bubbles/Lights -->
+    <ul class="background-bubbles" id="background-bubbles-list">
+        <!-- Bubbles will be dynamically generated here by JS -->
+    </ul>
+
+    <!-- Header Section -->
+    <header class="glassmorphism shadow-lg py-1 px-2 md:px-4 fixed w-full top-0 z-50 rounded-b-lg">
+        <div class="container mx-auto flex justify-between items-center container">
+            <!-- Logo/Site Title -->
+            <a href="index.html" class="text-2xl font-bold text-blue-400 rounded-md p-2 hover:bg-gray-800/50 transition duration-300" id="header-site-name"></a>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="hamburger-menu p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <!-- Navigation Links - Desktop -->
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Home</a>
+                <a href="service.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Service</a>
+                <a href="portfolio.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Portfolio</a>
+                <a href="about.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 transition duration-300">Contact</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <nav id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full glassmorphism shadow-lg py-4 rounded-b-lg">
+            <div class="flex flex-col items-center space-y-4">
+                <a href="index.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Home</a>
+                <a href="service.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Service</a>
+                <a href="portfolio.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Portfolio</a>
+                <a href="about.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 font-medium py-2 px-3 rounded-md hover:bg-gray-800/50 w-full text-center transition duration-300">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="text-center px-4 mt-[9vh]">
+        <!-- Hero Section (Text and Profile Photo with blur background) -->
+        <section id="hero-section" class="container px-4 py-8 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <div class="container py-8 md:py-10 glassmorphism rounded-xl shadow-lg p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                    <!-- Text Content -->
+                    <div class="md:w-3/5 flex flex-col justify-between mb-8 md:mb-0 text-left hero-text-animated">
+                        <p class="text-lg text-blue-400 font-semibold mb-3" id="hero-greeting"></p>
+                        <h1 class="text-2xl md:text-4xl font-extrabold text-blue-300 leading-tight mb-5 text-glow-blue">
+                            <span class="block" id="hero-name"></span>
+                            <span class="typing-animation" id="hero-tagline"></span>
+                        </h1>
+                        <p class="text-gray-300 text-lg mb-8 leading-relaxed" id="hero-description"></p>
+                        <!-- Skills Section with Progress Bars -->
+                        <div class="space-y-6">
+                            <h2 class="text-3xl font-bold mb-4 text-gray-100">Skills</h2>
+                            <div id="motion-area-skills-container">
+                                <!-- Skill bars will be dynamically populated here by JS -->
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4 mt-12 justify-start">
+                            <a href="portfolio.html" class="inline-block bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-800 transition duration-300 transform hover:scale-105">View My Work</a>
+                            <a href="contact.html" class="inline-block border border-blue-700 text-blue-400 font-semibold py-3 px-8 rounded-full hover:bg-blue-900 hover:text-white transition duration-300 transform hover:scale-105">Get in Touch</a>
+                        </div>
+                    </div>
+
+                    <!-- Image Placeholder (Video Editor themed) -->
+                    <div class="md:w-2/5 flex flex-col justify-center items-center">
+                        <img src="" alt="Your Photo" class="w-80 h-80 md:w-[500px] md:h-[500px] object-cover rounded-full animate-fade-in-up-image" id="hero-image" onerror="this.onerror=null;this.src='https://placehold.co/500x500/1E293B/E2E8F0?text=Your+Photo';">
+                        <span class="block text-2xl text-blue-400 font-semibold my-3" id="host-name"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Video Section (New) -->
+        <section id="video-section" class="container py-8 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-4">Take A Look</h2>
+            <div class="relative w-full pt-[56.25%] rounded-lg overflow-hidden shadow-lg"> <!-- 16:9 Aspect Ratio (9 / 16 * 100 = 56.25%) -->
+                <iframe class="absolute inset-0 w-full h-full rounded-lg" src="https://www.youtube.com/embed/YOFQXleAfLA?si=8yss5rpPfNOmX5z1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <p class="text-gray-300 text-lg mt-8 max-w-3xl mx-auto">Discover a glimpse into our creative collaborations and visual storytelling projects. This video showcases our passion and expertise in bringing ideas to life.</p>
+        </section>
+
+        <!-- Services Preview Section -->
+        <section id="services-preview-section" class="container py-16 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">What I Offer</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="services-container">
+                <!-- Service cards will be dynamically loaded here -->
+            </div>
+            <div class="mt-12">
+                <a href="service.html" class="inline-block bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-800 transition duration-300 transform hover:scale-105">View All Services</a>
+            </div>
+        </section>
+
+        <!-- Live Projects Section -->
+        <section id="projects-section" class="container py-16 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">My Latest Video Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container">
+                <!-- Project cards will be dynamically loaded here -->
+            </div>
+            <div class="mt-12">
+                <a href="portfolio.html" class="inline-block bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-blue-800 transition duration-300 transform hover:scale-105">See All Projects</a>
+            </div>
+        </section>
+
+        <!-- Why Choose Me Section (New) -->
+        <section id="why-choose-me-section" class="container py-16 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">Why Choose Me?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="why-choose-me-container">
+                <!-- Why Choose Me cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills-section" class="container py-16 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">My Core Skills & Tools</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8" id="skills-container">
+                <!-- Skill cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Client Count / Achievements Section -->
+        <section id="achievements-section" class="container py-16 px-4 md:px-8 mt-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto">
+            <h2 class="text-4xl font-bold text-gray-100 mb-12">My Achievements</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="achievements-container">
+                <!-- Achievement cards will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section id="cta-section" class="container py-16 px-4 md:px-8 my-8 glassmorphism rounded-xl shadow-lg section-hidden container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6 text-gray-100">Ready to Bring Your Vision to Life?</h2>
+            <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto"></p>
+            <a href="contact.html" class="inline-block bg-blue-500 text-white font-semibold py-4 px-10 rounded-full text-xl shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105">Let's Discuss Your Project</a>
+        </section>
+    </main>
+
+    <!-- Fixed Social Bar -->
+    <div class="fixed right-0 top-1/2 transform -translate-y-1/2 glassmorphism shadow-lg rounded-l-lg p-3 space-y-4 hidden md:block z-40" id="social-bar">
+        <!-- Social links will be dynamically loaded here -->
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="glassmorphism shadow-lg text-white py-12 px-6 md:px-12 rounded-t-lg">
+        <div class="container grid grid-cols-1 md:grid-cols-3 gap-8 container mx-auto">
+            <!-- About Section -->
+            <div class="mb-6 md:mb-0">
+                <h3 class="text-2xl font-bold mb-4 text-blue-400" id="footer-site-name"></h3>
+                <p class="text-gray-400 leading-relaxed" id="footer-description"></p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="mb-6 md:mb-0">
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Home</a></li>
+                    <li><a href="service.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Service</a></li>
+                    <li><a href="portfolio.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Portfolio</a></li>
+                    <li><a href="about.html" class="text-gray-400 hover:text-blue-300 transition duration-300">About</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-blue-300 transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect With Me (Enhanced for clients) -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-gray-200">Ready to Collaborate?</h3>
+                <p class="text-gray-400 mb-4">I'm always excited to discuss new projects and bring creative visions to life.</p>
+                <div class="flex flex-col space-y-3 mb-6" id="footer-contact-info">
+                    <!-- Contact info will be dynamically loaded here -->
+                </div>
+                <h3 class="text-xl font-semibold mb-3 text-gray-200">Follow Me</h3>
+                <div class="flex space-x-4" id="footer-social-links">
+                    <!-- Social links will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500 text-sm">
+            &copy; 2025 <span id="footer-copyright-name"></span>. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle, Section Animations, Star Particles, and Data Loading -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Function to fetch JSON data from an external file
+            async function fetchJsonData(filePath) {
+                try {
+                    const response = await fetch(filePath);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    console.error("Failed to fetch JSON data:", error);
+                    return null;
+                }
+            }
+
+            // Load site information from the external file
+            const siteInfo = await fetchJsonData('data/home.json');
+
+            if (siteInfo) {
+                // Populate Meta and Header
+                document.getElementById('site-title').textContent = siteInfo.meta.title;
+                document.getElementById('meta-description').setAttribute('content', siteInfo.meta.description);
+                document.getElementById('header-site-name').textContent = siteInfo.siteName;
+
+                // Populate Hero Section elements
+                document.getElementById('hero-greeting').textContent = siteInfo.hero.greeting;
+                document.getElementById('hero-name').textContent = siteInfo.hero.name; // Now represents "MD Hasibur Rahman"
+                document.getElementById('hero-description').textContent = siteInfo.hero.description;
+                document.getElementById('hero-image').src = siteInfo.hero.image;
+                document.getElementById('host-name').textContent = siteInfo.hero.collaboratorName; // Updated from hostName to collaboratorName
+
+                // Typewriter Animation Logic for Hero Tagline
+                const typingEffectElement = document.getElementById('hero-tagline');
+                const phrases = (siteInfo.hero.animatedTaglines && Array.isArray(siteInfo.hero.animatedTaglines)) ?
+                                siteInfo.hero.animatedTaglines :
+                                [siteInfo.hero.tagline];
+                let phraseIndex = 0;
+                let taglineCharIndex = 0;
+                let isDeleting = false;
+                function typeTagline() {
+                    const currentPhrase = phrases[phraseIndex];
+                    let typingSpeed = 150;
+                    if (isDeleting) {
+                        typingEffectElement.textContent = currentPhrase.substring(0, taglineCharIndex - 1);
+                        taglineCharIndex--;
+                        typingSpeed /= 2;
+                    } else {
+                        typingEffectElement.textContent = currentPhrase.substring(0, taglineCharIndex + 1);
+                        taglineCharIndex++;
+                    }
+                    if (!isDeleting && taglineCharIndex === currentPhrase.length) {
+                        typingSpeed = 1500;
+                        isDeleting = true;
+                    } else if (isDeleting && taglineCharIndex === 0) {
+                        isDeleting = false;
+                        phraseIndex = (phraseIndex + 1) % phrases.length;
+                        typingSpeed = 500;
+                    }
+                    setTimeout(typeTagline, typingSpeed);
+                }
+                if (typingEffectElement) {
+                    typeTagline();
+                }
+
+                // Populate skills section within the Hero Section
+                const motionAreaSkillsContainer = document.getElementById('motion-area-skills-container');
+                if (motionAreaSkillsContainer) {
+                    motionAreaSkillsContainer.innerHTML = '';
+                    siteInfo.skills.forEach((skill, index) => {
+                        const skillBar = document.createElement('div');
+                        skillBar.className = 'flex items-center gap-4 skill-bar-hidden';
+                        skillBar.innerHTML = `
+                            <div class="w-12 h-12 flex-shrink-0">
+                                <img src="${skill.iconUrl}" alt="${skill.name} Icon" class="w-full h-full object-contain">
+                            </div>
+                            <div class="flex-grow flex items-center gap-4">
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar glow-blue" style="--progress-width: ${skill.level}%;"></div>
+                                </div>
+                                <span class="text-lg font-bold text-gray-200 w-12 text-right">${skill.level}%</span>
+                            </div>
+                        `;
+                        motionAreaSkillsContainer.appendChild(skillBar);
+                    });
+                    // Removed: document.getElementById('first-hero-image').src = siteInfo.firstHero.profileImage;
+                    // This image is no longer separate.
+                }
+
+                // Populate Services Section
+                const servicesContainer = document.getElementById('services-container');
+                if (servicesContainer) {
+                    servicesContainer.innerHTML = '';
+                    siteInfo.services.forEach((service, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card p-6 rounded-lg shadow-md flex flex-col items-center text-center card-hidden hover:scale-105 hover:shadow-xl`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <i class="${service.iconClass} text-7xl text-blue-400 mb-4 animate-bounce-subtle"></i>
+                            <h3 class="text-2xl font-semibold text-gray-100 mb-2">${service.title}</h3>
+                            <p class="text-gray-300 text-sm mb-4">${service.description}</p>
+                            <a href="service.html" class="mt-auto text-blue-400 hover:text-blue-200 font-medium text-sm">Learn More &rarr;</a>
+                        `;
+                        servicesContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Projects Section
+                const projectsContainer = document.getElementById('projects-container');
+                if (projectsContainer) {
+                    projectsContainer.innerHTML = '';
+                    siteInfo.projects.forEach((project, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-xl card-hidden flex flex-col`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <img src="${project.thumbnail}" alt="${project.title}" class="w-full h-48 object-cover">
+                            <div class="p-6 flex flex-col flex-grow justify-between">
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-100 mb-2">${project.title}</h3>
+                                    <p class="text-gray-300 text-sm mb-4">${project.description}</p>
+                                </div>
+                                <a href="${project.videoLink}" class="text-blue-500 hover:text-blue-300 font-medium text-sm mt-4">Watch Video &rarr;</a>
+                            </div>
+                        `;
+                        projectsContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Why Choose Me Section
+                const whyChooseMeContainer = document.getElementById('why-choose-me-container');
+                if (whyChooseMeContainer) {
+                    whyChooseMeContainer.innerHTML = '';
+                    siteInfo.whyChooseMe.forEach((item, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card p-6 rounded-lg shadow-md flex flex-col items-center text-center card-hidden hover:scale-105 hover:shadow-xl`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <i class="${item.iconClass} text-7xl text-blue-400 mb-4"></i>
+                            <h3 class="text-2xl font-semibold text-gray-100 mb-2">${item.title}</h3>
+                            <p class="text-gray-300 text-sm">${item.description}</p>
+                        `;
+                        whyChooseMeContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Skills Section (separate from the hero section skills)
+                const skillsContainer = document.getElementById('skills-container');
+                if (skillsContainer) {
+                    skillsContainer.innerHTML = '';
+                    siteInfo.skills.forEach((skill, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glassmorphism-card p-4 rounded-lg shadow-md flex flex-col items-center text-center card-hidden hover:scale-105 hover:shadow-xl`;
+                        card.style.animationDelay = `${0.1 * index}s`;
+                        card.innerHTML = `
+                            <img src="${skill.iconUrl}" alt="${skill.name} Icon" class="w-16 h-16 mb-2">
+                            <p class="text-gray-100 font-semibold text-sm">${skill.name}</p>
+                        `;
+                        skillsContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Achievements Section
+                const achievementsContainer = document.getElementById('achievements-container');
+                if (achievementsContainer) {
+                    achievementsContainer.innerHTML = '';
+                    siteInfo.achievements.forEach(achievement => {
+                        const card = document.createElement('div');
+                        // Note: Achievements section styling was changed in HTML from glassmorphism-blue to glassmorphism
+                        card.className = 'glassmorphism-card p-6 rounded-lg shadow-md transition duration-300 transform hover:scale-105 hover:shadow-xl card-hidden';
+                        card.innerHTML = `
+                            <p class="text-5xl font-extrabold mb-2" data-target="${achievement.target}" data-suffix="${achievement.suffix || ''}">0</p>
+                            <p class="text-lg font-medium">${achievement.label}</p>
+                        `;
+                        achievementsContainer.appendChild(card);
+                    });
+                }
+
+
+                // Populate Social Links (fixed bar)
+                const socialBar = document.getElementById('social-bar');
+                if (socialBar) {
+                    socialBar.innerHTML = '';
+                    siteInfo.socialLinks.forEach(link => {
+                        const anchor = document.createElement('a');
+                        anchor.href = link.url;
+                        anchor.className = 'block text-gray-300 hover:text-blue-500 text-2xl transition duration-300';
+                        anchor.setAttribute('aria-label', link.name);
+                        anchor.innerHTML = `<i class="${link.iconClass}"></i>`;
+                        socialBar.appendChild(anchor);
+                    });
+                }
+
+
+                // Populate Footer Info
+                const footerSiteName = document.getElementById('footer-site-name');
+                if (footerSiteName) footerSiteName.textContent = siteInfo.siteName;
+                const footerDescription = document.getElementById('footer-description');
+                if (footerDescription) footerDescription.textContent = siteInfo.description;
+                const footerCopyrightName = document.getElementById('footer-copyright-name');
+                if (footerCopyrightName) footerCopyrightName.textContent = siteInfo.siteName;
+
+                const footerContactInfo = document.getElementById('footer-contact-info');
+                if (footerContactInfo) {
+                    footerContactInfo.innerHTML = `
+                        <a href="mailto:${siteInfo.contact.email}" class="flex items-center text-blue-400 hover:text-blue-200 transition duration-300">
+                            <i class="fas fa-envelope mr-3 text-xl"></i> ${siteInfo.contact.email}
+                        </a>
+                        <a href="tel:${siteInfo.contact.phone}" class="flex items-center text-blue-400 hover:text-blue-200 transition duration-300">
+                            <i class="fas fa-phone-alt mr-3 text-xl"></i> ${siteInfo.contact.phone}
+                        </a>
+                    `;
+                }
+
+
+                const footerSocialLinks = document.getElementById('footer-social-links');
+                if (footerSocialLinks) {
+                    footerSocialLinks.innerHTML = '';
+                    siteInfo.socialLinks.filter(link => link.name !== "Email").forEach(link => {
+                        const anchor = document.createElement('a');
+                        anchor.href = link.url;
+                        anchor.className = 'text-gray-300 hover:text-blue-500 transition duration-300 text-2xl';
+                        anchor.setAttribute('aria-label', link.name);
+                        anchor.innerHTML = `<i class="${link.iconClass}"></i>`;
+                        footerSocialLinks.appendChild(anchor);
+                    });
+                }
+
+                // Function to create background bubbles with icons
+                const createBackgroundBubbles = () => {
+                    const bubblesContainer = document.getElementById('background-bubbles-list');
+                    if (!bubblesContainer) return;
+
+                    bubblesContainer.innerHTML = '';
+
+                    const allIcons = [];
+                    siteInfo.socialLinks.forEach(link => {
+                        allIcons.push({ type: 'fa', class: link.iconClass });
+                    });
+                    // Only use skills for background bubbles if they exist and have valid icon URLs
+                    if (siteInfo.skills && Array.isArray(siteInfo.skills)) {
+                        siteInfo.skills.forEach(skill => {
+                            if (skill.iconUrl) { // Ensure iconUrl exists
+                                allIcons.push({ type: 'img', url: skill.iconUrl });
+                            }
+                        });
+                    }
+
+
+                    const maxBubbles = 20;
+
+                    for (let i = 0; i < maxBubbles; i++) {
+                        const bubble = document.createElement('li');
+                        const randomIcon = allIcons[Math.floor(Math.random() * allIcons.length)];
+
+                        if (randomIcon) {
+                            if (randomIcon.type === 'fa') {
+                                const iconElement = document.createElement('i');
+                                iconElement.className = randomIcon.class;
+                                bubble.appendChild(iconElement);
+                            } else if (randomIcon.type === 'img') {
+                                const imgElement = document.createElement('img');
+                                imgElement.src = randomIcon.url;
+                                imgElement.alt = "Skill Icon";
+                                bubble.appendChild(imgElement);
+                            }
+                        }
+                        const size = Math.random() * 60 + 20;
+                        bubble.style.width = `${size}px`;
+                        bubble.style.height = `${size}px`;
+                        bubble.style.left = `${Math.random() * 100}%`;
+                        bubble.style.animationDelay = `${Math.random() * 15}s`;
+                        bubble.style.animationDuration = `${Math.random() * 20 + 10}s`;
+
+                        bubblesContainer.appendChild(bubble);
+                    }
+                };
+                createBackgroundBubbles();
+
+            } else {
+                console.error("Failed to load site information. Check if the JSON file exists and is valid.");
+            }
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.classList.toggle('open');
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.classList.remove('open');
+                    });
+                });
+            }
+
+            // Live Count Animation for Achievements Section
+            let achievementsAnimationStarted = false;
+            const countUp = (element) => {
+                const target = parseInt(element.getAttribute('data-target'));
+                const duration = 2000;
+                let start = 0;
+                const increment = target / (duration / 10);
+                const updateCount = () => {
+                    start += increment;
+                    if (start < target) {
+                        element.textContent = Math.ceil(start);
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        element.textContent = target;
+                        const suffix = element.getAttribute('data-suffix') || '';
+                        element.textContent = target + suffix;
+                    }
+                };
+                element.textContent = '0';
+                requestAnimationFrame(updateCount);
+            };
+
+            // Intersection Observer for general section animations
+            const sections = document.querySelectorAll('main section');
+            const sectionObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('section-hidden');
+                        entry.target.classList.add('section-reveal');
+
+                        // Animate skill bars if the current section is the hero section
+                        if (entry.target.id === 'hero-section') {
+                            const skillBars = entry.target.querySelectorAll('.progress-bar');
+                            skillBars.forEach(bar => {
+                                bar.parentElement.parentElement.parentElement.classList.add('skill-bar-reveal');
+                            });
+                        }
+
+                        // Animate individual cards within the section with staggered delays
+                        const cards = entry.target.querySelectorAll('.card-hidden');
+                        cards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.classList.remove('card-hidden');
+                                card.classList.add('card-reveal');
+                            }, 100 * index);
+                        });
+
+                        // Special handling for achievements section to trigger live count
+                        if (entry.target.id === 'achievements-section' && !achievementsAnimationStarted) {
+                            const statCards = entry.target.querySelectorAll('.glassmorphism-card'); // Updated class name
+                            statCards.forEach((card, index) => {
+                                setTimeout(() => {
+                                    card.classList.remove('card-hidden');
+                                    card.classList.add('card-reveal');
+                                    const counterElement = card.querySelector('[data-target]');
+                                    if (counterElement) {
+                                        countUp(counterElement);
+                                    }
+                                }, 100 * index);
+                            });
+                            achievementsAnimationStarted = true;
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, sectionObserverOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // Star Particle Animation Logic
+            const starCanvas = document.getElementById('star-canvas');
+            const starCtx = starCanvas.getContext('2d');
+            const stars = [];
+            const maxStars = 100;
+            const starColors = [
+                '#ADD8E6', '#87CEFA', '#B0C4DE', '#E0BBE4', '#957DAD', '#FFD700', '#FFFACD', '#FFB6C1'
+            ];
+            const getRandomStarColor = () => {
+                const randomIndex = Math.floor(Math.random() * starColors.length);
+                return starColors[randomIndex];
+            };
+            const resizeCanvas = () => {
+                starCanvas.width = window.innerWidth;
+                starCanvas.height = window.innerHeight;
+            };
+            function Star(x, y, type = 'mouse') {
+                this.x = x;
+                this.y = y;
+                this.radius = Math.random() * (type === 'click' ? 2 : 1) + 1;
+                this.opacity = 1;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * (type === 'click' ? 4 : 2),
+                    y: (Math.random() - 0.5) * (type === 'click' ? 4 : 2)
+                };
+                this.life = type === 'click' ? 60 : 30;
+                this.decay = this.opacity / this.life;
+                this.color = getRandomStarColor();
+            }
+            Star.prototype.draw = function() {
+                starCtx.beginPath();
+                starCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                starCtx.fillStyle = `rgba(${parseInt(this.color.slice(1, 3), 16)}, ${parseInt(this.color.slice(3, 5), 16)}, ${parseInt(this.color.slice(5, 7), 16)}, ${this.opacity})`;
+                starCtx.fill();
+            };
+            Star.prototype.update = function() {
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.opacity -= this.decay;
+                this.life--;
+            };
+            const animateStars = () => {
+                requestAnimationFrame(animateStars);
+                starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+                for (let i = 0; i < stars.length; i++) {
+                    const star = stars[i];
+                    star.update();
+                    star.draw();
+                    if (star.opacity <= 0 || star.life <= 0) {
+                        stars.splice(i, 1);
+                        i--;
+                    }
+                }
+            };
+            window.addEventListener('mousemove', (event) => {
+                if (stars.length < maxStars) {
+                    stars.push(new Star(event.clientX, event.clientY, 'mouse'));
+                }
+            });
+            window.addEventListener('click', (event) => {
+                for (let i = 0; i < 5; i++) {
+                    if (stars.length < maxStars) {
+                        stars.push(new Star(event.clientX, event.clientY, 'click'));
+                    } else {
+                        break;
+                    }
+                }
+            });
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            animateStars();
+        });
+    </script>
+</body>
+</html>
+
